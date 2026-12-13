@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Sağlık Paneli — Medikal Yönetim &amp; Hasta Takip Sistemi</title>
+  <meta name="description" content="Doktorlar ve hastalar için randevu, reçete, vital bulgu ve klinik veri takibi sağlayan estetik medikal yazılım arayüzü." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2332d2c0'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4L56 18v28L32 60 8 46V18z' fill='url(%23g)'/%3E%3Cpath d='M32 20v24M20 32h24' stroke='white' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css?v=5" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Ana Menü">
+      <div class="sidebar-top">
+        <a href="#overview" class="brand" id="brand-home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="luminaLogoGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#48E5C2" />
+                  <stop offset="1" stop-color="#3B82F6" />
+                </linearGradient>
+              </defs>
+              <path d="M20 3L35 11.5V28.5L20 37L5 28.5V11.5L20 3Z" fill="url(#luminaLogoGrad)" />
+              <path d="M20 12.5V27.5M12.5 20H27.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Lumina</span>
+            <span class="brand-sub">Sağlık Paneli</span>
+          </div>
+        </a>
+        <button id="sidebar-collapse-btn" class="sidebar-collapse-btn" type="button" title="Menüyü Daralt/Genişlet" aria-label="Menüyü Daralt">
+          <span data-icon="chevronLeft"></span>
+        </button>
+      </div>
+
+      <!-- Role Switcher (Doktor / Hasta Portalı) -->
+      <div class="role-switch-wrap">
+        <div class="role-switch" role="tablist" aria-label="Panel Görünümü">
+          <button type="button" class="role-btn active" data-role="doctor" role="tab" aria-selected="true">
+            <span class="role-dot"></span>
+            <span class="role-label">Doktor Paneli</span>
+          </button>
+          <button type="button" class="role-btn" data-role="patient" role="tab" aria-selected="false">
+            <span class="role-dot"></span>
+            <span class="role-label">Hasta Portalı</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="shift-card" id="sidebar-shift-card">
+          <div class="shift-header">
+            <span class="shift-pulse"></span>
+            <span class="shift-title">Poliklinik Aktif</span>
+          </div>
+          <p class="shift-desc" id="sidebar-shift-desc">08:30 – 17:30 • 3. Kat Oda 304</p>
+          <button type="button" class="shift-action-btn" id="quick-exam-btn">
+            <span data-icon="stethoscope"></span>
+            <span>Hızlı Muayene Başlat</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Menüyü Aç">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="topbar-title-group">
+            <h1 id="page-title" class="topbar-title">Genel Bakış</h1>
+            <span id="role-badge-pill" class="role-pill doctor">Hekim Modu</span>
+          </div>
+        </div>
+
+        <div class="topbar-search-wrap" id="global-search-wrap">
+          <div class="topbar-search">
+            <span class="search-icon" data-icon="search"></span>
+            <input
+              id="global-search-input"
+              type="search"
+              placeholder="Hasta, reçete veya rapor ara..."
+              autocomplete="off"
+              aria-label="Global arama"
+            />
+            <kbd class="search-kbd">Ctrl+K</kbd>
+          </div>
+          <div id="global-search-results" class="search-dropdown hidden" role="listbox"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Date Pill -->
+          <div class="popover-anchor">
+            <button id="topbar-date-btn" class="date-pill" type="button" title="Tarih ve Günlük Özet">
+              <span data-icon="calendar"></span>
+              <span id="topbar-date-text">12 Aralık 2026</span>
+            </button>
+            <div id="date-popover" class="topbar-popover hidden"></div>
+          </div>
+
+          <!-- Quick Schedule Button -->
+          <div class="popover-anchor">
+            <button id="topbar-agenda-btn" class="topbar-icon-btn" type="button" title="Bugünün Hızlı Ajandası" aria-label="Bugünün Hızlı Ajandası">
+              <span data-icon="calendarCheck"></span>
+            </button>
+            <div id="agenda-popover" class="topbar-popover hidden"></div>
+          </div>
+
+          <!-- Notifications Bell -->
+          <div class="popover-anchor">
+            <button id="topbar-notif-btn" class="topbar-icon-btn" type="button" title="Bildirimler" aria-label="Bildirimler">
+              <span data-icon="bell"></span>
+              <span id="notif-dot" class="notif-dot"></span>
+            </button>
+            <div id="notif-popover" class="topbar-popover notif-popover hidden"></div>
+          </div>
+
+          <!-- Profile Menu -->
+          <div class="popover-anchor">
+            <button id="topbar-profile-btn" class="profile-pill" type="button" aria-haspopup="true">
+              <div class="profile-meta">
+                <span id="topbar-user-name" class="profile-name">Uzm. Dr. Elif Kaya</span>
+                <span id="topbar-user-sub" class="profile-role">Kardiyoloji Uzmanı</span>
+              </div>
+              <div id="topbar-user-avatar" class="profile-avatar"></div>
+            </button>
+            <div id="profile-popover" class="topbar-popover profile-popover hidden"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Content -->
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Global Slide-Over Drawer Container -->
+  <div id="drawer-root" class="drawer-root hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Global Modal Container -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Print Area for e-Reçete / Reports / Invoices -->
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Application Scripts (classic order for file:// + GitHub Pages compatibility) -->
+  <script src="./js/icons.js?v=4"></script>
+  <script src="./js/data.js?v=4"></script>
+  <script src="./js/ui.js?v=4"></script>
+  <script src="./js/charts.js?v=4"></script>
+  <script src="./js/views/overview.js?v=4"></script>
+  <script src="./js/views/patients.js?v=4"></script>
+  <script src="./js/views/appointments.js?v=4"></script>
+  <script src="./js/views/prescriptions.js?v=4"></script>
+  <script src="./js/views/reports.js?v=4"></script>
+  <script src="./js/views/messages.js?v=4"></script>
+  <script src="./js/views/billing.js?v=4"></script>
+  <script src="./js/views/settings.js?v=4"></script>
+  <script src="./js/views/patientPortal.js?v=4"></script>
+  <script src="./js/app.js?v=4"></script>
+</body>
+</html>
